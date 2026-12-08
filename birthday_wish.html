@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Tejbala — A Birthday Letter</title>
+  <style>
+    /* =========================================================================
+       COLOR PALETTE & THEME VARIABLES (Easy to customize!)
+       Deep velvet plum, muted lavender, dusty rose, warm champagne, and gold.
+       ========================================================================= */
+    :root {
+      --bg-midnight: #120720;
+      --bg-plum: #210e38;
+      --bg-velvet: #321752;
+      --rose-dusty: #e29ab4;
+      --rose-accent: #c96f8f;
+      --lavender-soft: #d4c6f5;
+      --lavender-muted: #9e86d4;
+      --champagne: #faf3ec;
+      --champagne-muted: #e5d8e2;
+      --gold-soft: #e2c28b;
+      --card-bg: rgba(27, 12, 46, 0.72);
+      --card-border: rgba(226, 194, 139, 0.22);
+      --shadow-editorial: 0 28px 64px rgba(8, 2, 18, 0.68), 0 0 40px rgba(201, 111, 143, 0.1);
+      --font-serif: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      color: var(--champagne);
+      background:
+        radial-gradient(circle at 18% 15%, rgba(76, 29, 149, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(157, 23, 77, 0.22) 0%, transparent 48%),
+        linear-gradient(160deg, #1b0a30 0%, #120720 55%, #0c0416 100%);
+      background-attachment: fixed;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       BACKGROUND AMBIENT EFFECTS (Subtle Starlight & Delicate Floating Motifs)
+       ========================================================================= */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: var(--rose-dusty);
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+      filter: drop-shadow(0 0 8px rgba(226, 154, 180, 0.3));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.34;
+      }
+      85% {
+        opacity: 0.22;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(var(--drift, 18px)) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    .twinkle-star {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--champagne) 0%, rgba(226, 194, 139, 0.25) 65%, transparent 100%);
+      animation: twinkle ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.12;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 0.65;
+        transform: scale(1.2);
+      }
+    }
+
+    /* Canvas for Confetti & Fireworks on Page 3 */
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* =========================================================================
+       TOP MUSIC CONTROL BAR
+       ========================================================================= */
+    .music-bar {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 40;
+    }
+
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(226, 194, 139, 0.3);
+      background: rgba(18, 7, 32, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--champagne-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.25s ease, color 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .music-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--rose-dusty);
+      color: var(--champagne);
+    }
+
+    .music-btn.hidden {
+      display: none;
+    }
+
+    .audio-notice {
+      position: fixed;
+      top: 66px;
+      right: 18px;
+      z-index: 40;
+      background: rgba(27, 12, 46, 0.95);
+      border: 1px solid var(--gold-soft);
+      color: var(--champagne);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      max-width: 240px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .audio-notice.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       PAGE CONTAINER & SMOOTH TRANSITIONS
+       ========================================================================= */
+    .app-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 20px 56px;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      max-width: 740px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Editorial Velvet Card */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 52px 44px;
+      box-shadow: var(--shadow-editorial);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(226, 194, 139, 0.55), transparent);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       TYPOGRAPHY & DIVIDERS
+       ========================================================================= */
+    .serif-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      color: var(--champagne);
+    }
+
+    .eyebrow-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+
+    .hairline-divider {
+      width: 64px;
+      height: 1px;
+      margin: 0 auto 28px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    /* =========================================================================
+       PAGE 1: THE SECRET BIRTHDAY GAME
+       ========================================================================= */
+    .page1-card {
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .page1-heading {
+      font-size: clamp(1.85rem, 4vw, 2.4rem);
+      margin-bottom: 18px;
+      color: var(--champagne);
+    }
+
+    .page1-message {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--champagne-muted);
+      margin-bottom: 34px;
+      line-height: 1.9;
+    }
+
+    .input-group {
+      max-width: 320px;
+      margin: 0 auto 26px;
+      text-align: center;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--rose-dusty);
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .date-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 198, 245, 0.3);
+      background: rgba(14, 5, 26, 0.72);
+      color: var(--champagne);
+      font-family: var(--font-sans);
+      font-size: 1.02rem;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      color-scheme: dark;
+    }
+
+    .date-input:focus {
+      border-color: var(--rose-dusty);
+      box-shadow: 0 0 0 3px rgba(226, 154, 180, 0.18);
+    }
+
+    .error-msg {
+      min-height: 26px;
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: #f9c4d2;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .error-msg.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .shake {
+      animation: shakeInput 0.45s ease;
+    }
+
+    @keyframes shakeInput {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    /* =========================================================================
+       BUTTONS (Refined, Understated Luxury)
+       ========================================================================= */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border: 1px solid rgba(226, 194, 139, 0.35);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9d4166 0%, #5b2b82 100%);
+      color: var(--champagne);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(10, 2, 22, 0.45);
+      transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(226, 194, 139, 0.65);
+      box-shadow: 0 14px 32px rgba(201, 111, 143, 0.28);
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    /* =========================================================================
+       PAGE 2: A PERSONAL MESSAGE FROM MY HEART
+       ========================================================================= */
+    .page2-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .page2-title {
+      font-size: clamp(1.65rem, 3.8vw, 2.2rem);
+      color: var(--champagne);
+      margin-bottom: 18px;
+    }
+
+    .letter-box {
+      background: rgba(15, 6, 28, 0.48);
+      border: 1px solid rgba(226, 194, 139, 0.16);
+      border-radius: 16px;
+      padding: 34px 34px;
+      margin-bottom: 32px;
+    }
+
+    .letter-text {
+      font-family: var(--font-serif);
+      font-size: 1.07rem;
+      line-height: 1.95;
+      color: var(--champagne);
+    }
+
+    .letter-text p + p {
+      margin-top: 18px;
+    }
+
+    .letter-signature {
+      margin-top: 24px;
+      font-style: italic;
+      color: var(--rose-dusty);
+      font-size: 1.1rem;
+    }
+
+    .page-footer-action {
+      text-align: center;
+    }
+
+    /* =========================================================================
+       PAGE 3: THE BIRTHDAY SURPRISE
+       ========================================================================= */
+    .page3-card {
+      text-align: center;
+    }
+
+    .birthday-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.4vw, 2.65rem);
+      line-height: 1.3;
+      color: var(--champagne);
+      margin-bottom: 14px;
+      animation: titleGlow 3.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      from {
+        text-shadow: 0 0 12px rgba(226, 154, 180, 0.3), 0 0 24px rgba(226, 194, 139, 0.12);
+      }
+      to {
+        text-shadow: 0 0 22px rgba(226, 154, 180, 0.62), 0 0 40px rgba(226, 194, 139, 0.28);
+      }
+    }
+
+    .birthday-date {
+      display: inline-block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      border-top: 1px solid rgba(226, 194, 139, 0.3);
+      border-bottom: 1px solid rgba(226, 194, 139, 0.3);
+      padding: 7px 22px;
+      margin-bottom: 28px;
+    }
+
+    /* Artisanal SVG Birthday Cake & Candle Flame Animation */
+    .cake-wrapper {
+      margin: 4px auto 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cake-svg {
+      width: 164px;
+      height: auto;
+      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.45));
+    }
+
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 1s ease-in-out infinite alternate;
+    }
+
+    .flame-delay-1 {
+      animation-delay: 0.25s;
+    }
+
+    .flame-delay-2 {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes flicker {
+      0% {
+        transform: scale(1) rotate(-1.5deg);
+        opacity: 0.92;
+      }
+      50% {
+        transform: scale(1.06, 1.12) rotate(1.5deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.96, 1.04) rotate(-1deg);
+        opacity: 0.88;
+      }
+    }
+
+    .birthday-letter {
+      text-align: left;
+      background: rgba(15, 6, 28, 0.48);
+      border: 1px solid rgba(226, 194, 139, 0.16);
+      border-radius: 16px;
+      padding: 34px 34px;
+      margin-bottom: 30px;
+    }
+
+    .wish-area {
+      margin: 8px 0 24px;
+    }
+
+    .wish-feedback {
+      min-height: 28px;
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.04rem;
+      color: var(--gold-soft);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .wish-feedback.visible {
+      opacity: 1;
+    }
+
+    .final-closing {
+      margin-top: 14px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(226, 194, 139, 0.18);
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--rose-dusty);
+    }
+
+    /* =========================================================================
+       MOBILE RESPONSIVENESS
+       ========================================================================= */
+    @media (max-width: 600px) {
+      .app-wrapper {
+        padding: 68px 14px 38px;
+      }
+      .card {
+        padding: 34px 20px;
+        border-radius: 18px;
+      }
+      .letter-box,
+      .birthday-letter {
+        padding: 24px 18px;
+      }
+      .btn-primary {
+        width: 100%;
+        padding: 14px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient starlight & delicate floating motifs -->
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- Confetti & fireworks overlay for Page 3 -->
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- Music Toggle Button (Appears once unlocked) -->
+  <div class="music-bar">
+    <button type="button" id="musicToggleBtn" class="music-btn hidden" aria-label="Toggle background music">
+      <span id="musicIcon">🔊</span>
+      <span id="musicLabel">Music: On</span>
+    </button>
+  </div>
+  <div id="audioNotice" class="audio-notice" role="status">
+    Tap "Music" at the top right to start the romantic melody ❤️
+  </div>
+
+  <main class="app-wrapper">
+
+    <!-- =======================================================================
+         PAGE 1: THE SECRET BIRTHDAY GAME
+         ======================================================================= -->
+    <section id="page1" class="page active visible" aria-label="Secret Birthday Game">
+      <div class="card page1-card">
+        <span class="eyebrow-label">A Private Note For You</span>
+        <h1 class="serif-title page1-heading">Hey, Tejbala ❤️</h1>
+        <div class="hairline-divider"></div>
+        <p class="page1-message">
+          Let's see how well you know me.<br />
+          Only you knew my real birthday.
+        </p>
+
+        <form id="unlockForm" novalidate>
+          <div class="input-group">
+            <label for="birthdayInput" class="input-label">When is my birthday?</label>
+            <input
+              type="date"
+              id="birthdayInput"
+              class="date-input"
+              required
+              aria-label="When is my birthday?"
+            />
+          </div>
+
+          <button type="submit" id="unlockBtn" class="btn-primary">
+            Unlock My Surprise ❤️
+          </button>
+
+          <p id="errorMessage" class="error-msg" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGE 2: A PERSONAL MESSAGE FROM MY HEART
+         ======================================================================= -->
+    <section id="page2" class="page" aria-label="A Personal Message From My Heart">
+      <div class="card">
+        <div class="page2-header">
+          <span class="eyebrow-label">From My Heart</span>
+          <h2 class="serif-title page2-title">There's Something I Want You to Know ❤️</h2>
+          <div class="hairline-divider"></div>
+        </div>
+
+        <!-- Heartfelt Personal Message -->
+        <article class="letter-box">
+          <div class="letter-text">
+            <p>My Dearest Tejbala,</p>
+            <p>
+              I just want you to know how much I love and miss you. Sometimes, life feels
+              incredibly difficult without you. Your presence means more to me than words
+              could ever explain.
+            </p>
+            <p>
+              I know I'm not perfect. Sometimes I make mistakes, and sometimes my words
+              or actions might make you sad or angry. For all those moments, I'm genuinely
+              sorry. I never want to be the reason behind your tears or sadness.
+            </p>
+            <p>
+              I know every relationship has its difficult days. We might misunderstand each
+              other, disagree, or face situations that aren't easy. But I hope we never
+              give up on each other when things go wrong. I hope we keep choosing
+              understanding, patience, forgiveness, and honest conversations.
+            </p>
+            <p>
+              I don't expect everything to be perfect. I just wish we could face life's
+              ups and downs together, with love and respect.
+            </p>
+            <p>
+              You are incredibly special to me, Tejbala. I love you, I miss you, and I'm
+              grateful to have you in my life.
+            </p>
+            <p class="letter-signature">Forever sending you all my love. ❤️</p>
+          </div>
+        </article>
+
+        <div class="page-footer-action">
+          <button type="button" id="toPage3Btn" class="btn-primary">
+            Continue to Your Special Day 💗
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGE 3: THE BIRTHDAY SURPRISE
+         ======================================================================= -->
+    <section id="page3" class="page" aria-label="The Birthday Surprise">
+      <div class="card page3-card">
+        <span class="eyebrow-label">Eighteenth Chapter</span>
+        <h1 class="birthday-title">Tejbala Moirangthem, HAPPY 18TH BIRTHDAY! 🎂❤️</h1>
+        <div class="birthday-date">27 December 2026</div>
+
+        <!-- Artisanal Inline SVG Birthday Cake with Animated Candles -->
+        <div class="cake-wrapper" aria-hidden="true">
+          <svg class="cake-svg" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft Plate -->
+            <ellipse cx="100" cy="162" rx="80" ry="11" fill="rgba(226, 194, 139, 0.16)" />
+            <ellipse cx="100" cy="158" rx="72" ry="8" fill="#f5ebe1" />
+
+            <!-- Bottom Velvet Cake Tier -->
+            <rect x="34" y="108" width="132" height="48" rx="12" fill="#882d57" />
+            <rect x="34" y="108" width="132" height="17" rx="8" fill="#f6e6ea" />
+            <!-- Subtle Frosting Drips -->
+            <circle cx="52" cy="125" r="6.5" fill="#f6e6ea" />
+            <circle cx="76" cy="128" r="7.5" fill="#f6e6ea" />
+            <circle cx="100" cy="124" r="6.5" fill="#f6e6ea" />
+            <circle cx="124" cy="128" r="7.5" fill="#f6e6ea" />
+            <circle cx="148" cy="125" r="6.5" fill="#f6e6ea" />
+
+            <!-- Top Plum Cake Tier -->
+            <rect x="54" y="68" width="92" height="42" rx="10" fill="#52267d" />
+            <rect x="54" y="68" width="92" height="14" rx="7" fill="#faf3ec" />
+            <circle cx="68" cy="82" r="5.5" fill="#faf3ec" />
+            <circle cx="90" cy="85" r="6" fill="#faf3ec" />
+            <circle cx="112" cy="85" r="6" fill="#faf3ec" />
+            <circle cx="132" cy="82" r="5.5" fill="#faf3ec" />
+
+            <!-- Gold & Champagne Pearls -->
+            <circle cx="48" cy="144" r="2.6" fill="#e2c28b" />
+            <circle cx="68" cy="144" r="2.6" fill="#faf3ec" />
+            <circle cx="88" cy="144" r="2.6" fill="#e2c28b" />
+            <circle cx="112" cy="144" r="2.6" fill="#faf3ec" />
+            <circle cx="132" cy="144" r="2.6" fill="#e2c28b" />
+            <circle cx="152" cy="144" r="2.6" fill="#faf3ec" />
+
+            <!-- 3 Taper Candles -->
+            <rect x="74" y="38" width="6" height="30" rx="2.5" fill="#e2c28b" />
+            <rect x="97" y="34" width="6" height="34" rx="2.5" fill="#e29ab4" />
+            <rect x="120" y="38" width="6" height="30" rx="2.5" fill="#d4c6f5" />
+
+            <!-- Animated Candle Flames -->
+            <g class="flame">
+              <ellipse cx="77" cy="28" rx="5.5" ry="9.5" fill="#f59e0b" />
+              <ellipse cx="77" cy="30" rx="2.8" ry="5.5" fill="#fef3c7" />
+            </g>
+            <g class="flame flame-delay-1">
+              <ellipse cx="100" cy="24" rx="6" ry="10.5" fill="#f59e0b" />
+              <ellipse cx="100" cy="26" rx="3" ry="6" fill="#fef3c7" />
+            </g>
+            <g class="flame flame-delay-2">
+              <ellipse cx="123" cy="28" rx="5.5" ry="9.5" fill="#f59e0b" />
+              <ellipse cx="123" cy="30" rx="2.8" ry="5.5" fill="#fef3c7" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Birthday Letter -->
+        <article class="birthday-letter">
+          <div class="letter-text">
+            <p>Happy Birthday, My Love! ❤️</p>
+            <p>Today is all about you, Tejbala.</p>
+            <p>
+              Happy 18th birthday to the most special person in my life. As you step into
+              a new chapter of your life, I wish you endless happiness, success, good
+              health, beautiful memories, and countless reasons to smile.
+            </p>
+            <p>
+              May all your dreams slowly turn into reality. May life bring you
+              opportunities, adventures, and moments that make your heart truly happy.
+            </p>
+            <p>
+              I wish I could be right beside you today, celebrating every little moment
+              with you. Even if distance keeps us apart, please remember that you're always
+              in my thoughts and in my heart.
+            </p>
+            <p>
+              Thank you for being you. Thank you for the memories, the smiles, and all
+              the little moments that make our story special.
+            </p>
+            <p>
+              Keep smiling, keep shining, and never stop believing in yourself.
+            </p>
+            <p>
+              Happy 18th Birthday once again, Tejbala!<br />
+              I love you so much. ❤️
+            </p>
+          </div>
+        </article>
+
+        <!-- Make a Wish Button -->
+        <div class="wish-area">
+          <button type="button" id="makeWishBtn" class="btn-primary">
+            Make a Wish ✨
+          </button>
+          <p id="wishFeedback" class="wish-feedback" aria-live="polite"></p>
+        </div>
+
+        <p class="final-closing">With all my love, today and always. ❤️</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       BEGINNER-FRIENDLY CONFIGURATION
+       Edit the value below if you ever want to change the secret birthday date.
+       ========================================================================= */
+
+    // SECRET BIRTHDAY ANSWER (Format: YYYY-MM-DD)
+    // 3 June 2007 = "2007-06-03"
+    const SECRET_BIRTHDAY = "2007-06-03";
+
+    /* =========================================================================
+       STATE & PAGE NAVIGATION (Prevents skipping pages)
+       ========================================================================= */
+    const appState = {
+      unlockedPage2: false,
+      unlockedPage3: false,
+      currentPage: 1
+    };
+
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const page3 = document.getElementById("page3");
+
+    function transitionToPage(pageNumber) {
+      if (pageNumber === 2 && !appState.unlockedPage2) return;
+      if (pageNumber === 3 && !appState.unlockedPage3) return;
+
+      const pages = [page1, page2, page3];
+      const currentEl = pages[appState.currentPage - 1];
+      const nextEl = pages[pageNumber - 1];
+
+      currentEl.classList.remove("visible");
+      setTimeout(() => {
+        currentEl.classList.remove("active");
+        nextEl.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        requestAnimationFrame(() => {
+          nextEl.classList.add("visible");
+        });
+        appState.currentPage = pageNumber;
+
+        if (pageNumber === 3) {
+          launchConfettiBurst();
+        }
+      }, 450);
+    }
+
+    /* =========================================================================
+       ROMANTIC INSTRUMENTAL MUSIC & GENTLE CLICK SOUNDS (100% Offline Web Audio)
+       ========================================================================= */
+    const musicEngine = {
+      ctx: null,
+      isPlaying: false,
+      timerId: null,
+      step: 0,
+      masterGain: null,
+      // Warm romantic F-major / D-minor piano-style arpeggio frequencies (Hz)
+      melody: [
+        349.23, 440.00, 523.25, 659.25, 523.25, 440.00, // Fmaj7
+        293.66, 349.23, 440.00, 523.25, 440.00, 349.23, // Dm7
+        233.08, 349.23, 440.00, 587.33, 440.00, 349.23, // Bbmaj7
+        261.63, 392.00, 440.00, 523.25, 440.00, 392.00  // C6
+      ],
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.2;
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        return true;
+      },
+
+      playNote(freq, duration) {
+        if (!this.ctx || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
+
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const noteGain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        overtone.type = "triangle";
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1250, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(0.3, now + 0.09);
+        noteGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        const overtoneGain = this.ctx.createGain();
+        overtoneGain.gain.value = 0.05;
+
+        osc.connect(filter);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(filter);
+        filter.connect(noteGain);
+        noteGain.connect(this.masterGain);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + duration + 0.05);
+        overtone.stop(now + duration + 0.05);
+      },
+
+      start() {
+        const ok = this.initContext();
+        if (!ok) {
+          showAudioFallback();
+          return;
+        }
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        updateMusicButtonUI();
+
+        const scheduleNext = () => {
+          if (!this.isPlaying) return;
+          const freq = this.melody[this.step % this.melody.length];
+          this.playNote(freq, 1.45);
+          this.step += 1;
+          this.timerId = setTimeout(scheduleNext, 580);
+        };
+        scheduleNext();
+      },
+
+      pause() {
+        this.isPlaying = false;
+        if (this.timerId) {
+          clearTimeout(this.timerId);
+          this.timerId = null;
+        }
+        updateMusicButtonUI();
+      },
+
+      toggle() {
+        if (this.isPlaying) {
+          this.pause();
+        } else {
+          this.start();
+        }
+      },
+
+      playClickSound(isSparkle = false) {
+        if (!this.initContext()) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(isSparkle ? 880 : 580, now);
+        osc.frequency.exponentialRampToValueAtTime(isSparkle ? 1320 : 720, now + 0.09);
+
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+    };
+
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicLabel = document.getElementById("musicLabel");
+    const audioNotice = document.getElementById("audioNotice");
+
+    function updateMusicButtonUI() {
+      if (musicEngine.isPlaying) {
+        musicIcon.textContent = "🔊";
+        musicLabel.textContent = "Music: On";
+      } else {
+        musicIcon.textContent = "🔇";
+        musicLabel.textContent = "Music: Paused";
+      }
+    }
+
+    function showAudioFallback() {
+      audioNotice.classList.add("visible");
+      setTimeout(() => audioNotice.classList.remove("visible"), 5000);
+    }
+
+    musicToggleBtn.addEventListener("click", () => {
+      musicEngine.playClickSound();
+      audioNotice.classList.remove("visible");
+      musicEngine.toggle();
+    });
+
+    /* =========================================================================
+       PAGE 1: SECRET BIRTHDAY UNLOCK LOGIC
+       ========================================================================= */
+    const unlockForm = document.getElementById("unlockForm");
+    const birthdayInput = document.getElementById("birthdayInput");
+    const errorMessage = document.getElementById("errorMessage");
+
+    unlockForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      musicEngine.playClickSound();
+
+      const enteredValue = birthdayInput.value.trim();
+
+      if (enteredValue === SECRET_BIRTHDAY) {
+        errorMessage.textContent = "";
+        errorMessage.classList.remove("visible");
+        appState.unlockedPage2 = true;
+
+        // Show music button & start romantic background music immediately
+        musicToggleBtn.classList.remove("hidden");
+        musicEngine.start();
+
+        transitionToPage(2);
+      } else {
+        errorMessage.textContent = "Oops! That's not quite right. Try again, my love ❤️";
+        errorMessage.classList.add("visible");
+        birthdayInput.classList.remove("shake");
+        void birthdayInput.offsetWidth;
+        birthdayInput.classList.add("shake");
+      }
+    });
+
+    /* =========================================================================
+       PAGE 2 -> PAGE 3 TRANSITION
+       ========================================================================= */
+    const toPage3Btn = document.getElementById("toPage3Btn");
+
+    toPage3Btn.addEventListener("click", () => {
+      musicEngine.playClickSound();
+      appState.unlockedPage3 = true;
+      transitionToPage(3);
+    });
+
+    /* =========================================================================
+       PAGE 3: CONFETTI, FIREWORKS & MAKE A WISH ✨
+       ========================================================================= */
+    const canvas = document.getElementById("celebrationCanvas");
+    const ctx = canvas.getContext("2d");
+    const makeWishBtn = document.getElementById("makeWishBtn");
+    const wishFeedback = document.getElementById("wishFeedback");
+
+    let particles = [];
+    let animFrameId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const celebrationColors = [
+      "#e29ab4", "#f6e6ea", "#d4c6f5", "#e2c28b", "#faf3ec", "#c96f8f"
+    ];
+
+    function launchConfettiBurst() {
+      for (let i = 0; i < 110; i++) {
+        particles.push({
+          type: "confetti",
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 180,
+          vx: (Math.random() - 0.5) * 3,
+          vy: 2 + Math.random() * 3.2,
+          size: 5 + Math.random() * 5,
+          color: celebrationColors[Math.floor(Math.random() * celebrationColors.length)],
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.12,
+          alpha: 0.92
+        });
+      }
+      startCanvasLoop();
+    }
+
+    function launchFireworksSparkles() {
+      const centers = [
+        { x: canvas.width * 0.26, y: canvas.height * 0.32 },
+        { x: canvas.width * 0.5,  y: canvas.height * 0.24 },
+        { x: canvas.width * 0.74, y: canvas.height * 0.34 }
+      ];
+
+      centers.forEach((center) => {
+        for (let i = 0; i < 38; i++) {
+          const angle = (Math.PI * 2 * i) / 38 + Math.random() * 0.1;
+          const speed = 1.6 + Math.random() * 3.8;
+          particles.push({
+            type: "sparkle",
+            x: center.x,
+            y: center.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 2.5 + Math.random() * 3,
+            color: celebrationColors[Math.floor(Math.random() * celebrationColors.length)],
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.01
+          });
+        }
+      });
+      startCanvasLoop();
+    }
+
+    function startCanvasLoop() {
+      if (animFrameId) return;
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles = particles.filter((p) => {
+          if (p.type === "confetti") {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rotation += p.rotSpeed;
+            if (p.y > canvas.height * 0.8) {
+              p.alpha -= 0.02;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+            ctx.restore();
+            return p.y < canvas.height + 30 && p.alpha > 0;
+          } else {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.035;
+            p.alpha -= p.decay;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            return p.alpha > 0;
+          }
+        });
+
+        if (particles.length > 0) {
+          animFrameId = requestAnimationFrame(loop);
+        } else {
+          animFrameId = null;
+        }
+      }
+
+      animFrameId = requestAnimationFrame(loop);
+    }
+
+    const wishMessages = [
+      "Your wish has been sent to the stars, Tejbala ✨",
+      "May every dream in your heart unfold gently at 18 ✨",
+      "Wishing you a lifetime of quiet joy and bright tomorrows ❤️"
+    ];
+    let wishCount = 0;
+
+    makeWishBtn.addEventListener("click", () => {
+      musicEngine.playClickSound(true);
+      launchFireworksSparkles();
+      wishFeedback.textContent = wishMessages[wishCount % wishMessages.length];
+      wishFeedback.classList.add("visible");
+      wishCount += 1;
+    });
+
+    /* =========================================================================
+       AMBIENT STARLIGHT & DELICATE FLOATING MOTIFS GENERATOR
+       ========================================================================= */
+    (function createAmbientDecorations() {
+      const layer = document.getElementById("ambientLayer");
+      const motifs = ["♡", "✦", "♡", "✧"];
+
+      for (let i = 0; i < 12; i++) {
+        const motif = document.createElement("span");
+        motif.className = "floating-heart";
+        motif.textContent = motifs[i % motifs.length];
+        motif.style.left = Math.random() * 100 + "%";
+        motif.style.fontSize = 11 + Math.random() * 10 + "px";
+        motif.style.animationDuration = 13 + Math.random() * 14 + "s";
+        motif.style.animationDelay = Math.random() * 10 + "s";
+        motif.style.setProperty("--drift", (Math.random() * 44 - 22).toFixed(0) + "px");
+        layer.appendChild(motif);
+      }
+
+      for (let i = 0; i < 24; i++) {
+        const star = document.createElement("span");
+        star.className = "twinkle-star";
+        const size = 2 + Math.random() * 3;
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.animationDuration = 3 + Math.random() * 4 + "s";
+        star.style.animationDelay = Math.random() * 4 + "s";
+        layer.appendChild(star);
+      }
+    })();
+  </script>
+</body>
+</html>
